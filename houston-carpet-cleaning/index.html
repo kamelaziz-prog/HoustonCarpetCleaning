@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Houston Carpet Cleaning | Katy, Texas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ════ NAVIGATION ════ -->
+<header id="header">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">HCC</span>
+      <span class="logo-text">Houston<br>Carpet Cleaning</span>
+    </a>
+    <nav class="nav-menu" id="navMenu">
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#booking" class="nav-link">Book Now</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <a href="#booking" class="nav-cta">Schedule Cleaning</a>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="tag-line"></span>
+      Katy &bull; West Houston &bull; Sugar Land
+    </div>
+    <h1>Immaculate <em>carpets</em>,<br>delivered to your door.</h1>
+    <p class="hero-sub">Premium carpet & upholstery care backed by eco-safe methods and a 100% satisfaction guarantee. Serving Katy and greater Houston since 2018.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn btn-amber">Book Your Cleaning</a>
+      <a href="#services" class="btn btn-outline">View Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <strong>2,400+</strong>
+        <span>Homes Cleaned</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <strong>4.9 ★</strong>
+        <span>Google Rating</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <strong>100%</strong>
+        <span>Eco-Friendly</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ════ SERVICES ════ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="overline">01 — Services</span>
+      <h2>What we <em>offer</em></h2>
+      <p class="section-desc">Select one or more services to build your custom cleaning package.</p>
+    </div>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- ════ ADD-ONS ════ -->
+<section class="section section-dark" id="addons">
+  <div class="container">
+    <div class="section-head">
+      <span class="overline light">02 — Enhance</span>
+      <h2 class="light">Customize with <em>add-ons</em></h2>
+      <p class="section-desc light">Boost your results with professional-grade extras.</p>
+    </div>
+    <div class="addons-grid" id="addonsGrid"></div>
+  </div>
+</section>
+
+<!-- ════ BOOKING ════ -->
+<section class="section" id="booking">
+  <div class="container">
+    <div class="section-head">
+      <span class="overline">03 — Schedule</span>
+      <h2>Book your <em>appointment</em></h2>
+      <p class="section-desc">Choose your preferred date & time. We'll send a confirmation within the hour.</p>
+    </div>
+    <div class="booking-layout">
+      <!-- Left: Calendar + Times -->
+      <div class="booking-picker">
+        <div class="picker-card">
+          <div class="cal-header">
+            <button class="cal-arrow" onclick="prevMonth()">‹</button>
+            <h3 id="calMonthYear"></h3>
+            <button class="cal-arrow" onclick="nextMonth()">›</button>
+          </div>
+          <div class="cal-weekdays" id="calWeekdays"></div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+        <div class="picker-card">
+          <h4 class="picker-label">Select a Time</h4>
+          <div class="times-grid" id="timesGrid"></div>
+        </div>
+        <!-- Contact Info -->
+        <div class="picker-card">
+          <h4 class="picker-label">Your Information</h4>
+          <div class="field-row">
+            <div class="field">
+              <label>First Name</label>
+              <input type="text" id="fname" placeholder="Jane">
+            </div>
+            <div class="field">
+              <label>Last Name</label>
+              <input type="text" id="lname" placeholder="Doe">
+            </div>
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input type="tel" id="phone" placeholder="(832) 555-1234">
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="jane@email.com">
+          </div>
+          <div class="field">
+            <label>Address</label>
+            <input type="text" id="address" placeholder="123 Main St, Katy TX 77449">
+          </div>
+          <div class="field">
+            <label>Notes <span class="optional">(optional)</span></label>
+            <textarea id="notes" rows="3" placeholder="Gate code, pet info, special requests..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Summary -->
+      <aside class="booking-summary" id="bookingSummary">
+        <div class="summary-card">
+          <h3>Order Summary</h3>
+          <div id="summaryBody">
+            <p class="summary-empty">Select a service to begin</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ABOUT ════ -->
+<section class="section section-dark" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <span class="overline light">04 — About Us</span>
+        <h2 class="light">Trusted by <em>thousands</em> of Houston families</h2>
+        <p class="about-text">Houston Carpet Cleaning was founded with one mission: deliver spotless results using methods that are safe for your family, pets, and the planet. Our certified technicians use truck-mounted hot-water extraction — the method recommended by every major carpet manufacturer — combined with plant-based, non-toxic solutions.</p>
+        <p class="about-text">Based in Katy, we proudly serve West Houston, Sugar Land, Richmond, Fulshear, and surrounding communities. Whether it's a single room refresh or a whole-home deep clean, we treat every job like it's our own home.</p>
+      </div>
+      <div class="about-features">
+        <div class="feature"><span class="feature-icon">✦</span><div><strong>Licensed & Insured</strong><span>Full coverage for your peace of mind</span></div></div>
+        <div class="feature"><span class="feature-icon">✦</span><div><strong>Eco-Safe Products</strong><span>Plant-based, non-toxic formulas only</span></div></div>
+        <div class="feature"><span class="feature-icon">✦</span><div><strong>Same-Week Availability</strong><span>Fast turnaround when you need it</span></div></div>
+        <div class="feature"><span class="feature-icon">✦</span><div><strong>Satisfaction Guaranteed</strong><span>Not happy? We'll re-clean free</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CONTACT / FOOTER ════ -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:1.5rem;">
+          <span class="logo-mark">HCC</span>
+          <span class="logo-text">Houston<br>Carpet Cleaning</span>
+        </div>
+        <p>Premium carpet care for Katy and the greater Houston area. Eco-friendly, fully insured, satisfaction guaranteed.</p>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul><li><a href="#services">Services</a></li><li><a href="#booking">Book Now</a></li><li><a href="#about">About</a></li></ul>
+      </div>
+      <div>
+        <h5>Service Areas</h5>
+        <ul><li>Katy</li><li>West Houston</li><li>Sugar Land</li><li>Richmond / Fulshear</li></ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:+18325551234">(832) 555-1234</a></li>
+          <li><a href="mailto:info@houstoncc.com">info@houstoncc.com</a></li>
+          <li>Mon – Sat: 8am – 6pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Houston Carpet Cleaning. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ════ CONFIRMATION MODAL ════ -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-icon">✓</div>
+    <h2>Booking Confirmed</h2>
+    <p id="modalMsg"></p>
+    <div class="modal-details" id="modalDetails"></div>
+    <button class="btn btn-amber" onclick="closeModal()" style="width:100%;">Done</button>
+  </div>
+</div>
+
+<!-- ════ TOAST ════ -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
